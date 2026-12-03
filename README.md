@@ -4,7 +4,7 @@
 
 **简体中文** | [English](README_EN.md)
 
-面向长篇小说与原创 IP 的世界构建 Agent Skill：建立规则、生产、权力、家庭与时代变迁的深层因果，并将严谨的内部设定编排成有烟火气、书籍观感舒适的读者向世界设定集（DOCX）。当前版本 **v1.5.1**。
+面向长篇小说与原创 IP 的世界构建 Agent Skill：建立规则、生产、权力、家庭与时代变迁的深层因果，并将严谨的内部设定编排成有烟火气、书籍观感舒适的读者向世界设定集（DOCX）。当前版本 **v1.8.0**。
 
 默认采用**简体中文**推演与成稿；同时支持按你的要求切换为**英文（English）**、**繁体中文**或其他语言起笔，自动匹配目标语种的叙述语感与目录标题规范。
 
@@ -62,6 +62,11 @@ Design a seasonal archipelago world in English. Review the core rules, four anch
 ```
 
 ## 版本亮点
+
+### v1.8.0：7-Skill 路由升级、历史债务 `HIST-NNN` 与多范围校验锁版
+- 新增 `HIST-NNN` 历史债务对象、`LOOP-NNN -> WLOOP-NNN` 跨层映射与 `webnovel-market-radar` 选题简报摄入。
+- `validate_world.py` / `lock_world.py` 支持多级 `--scope` 分范围校验与快照，并补全全部脚本跨平台 UTF-8 输出兜底。
+- 保持独立使用轻量无束缚：不内置默认子 Agent/Swarm 调度限制，按宿主环境自然执行。
 
 ### v1.5.1：人物命名去 AI 味规范与书名/目录标题优化
 

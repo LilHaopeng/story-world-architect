@@ -4,9 +4,14 @@
 
 [简体中文](README.md) | **English**
 
-A comprehensive worldbuilding Agent Skill for fiction and original IP: builds causally grounded worlds across geography, production, institutions, social classes, and everyday life, then compiles rigorous internal canon into an engaging, book-styled reader compendium (DOCX). Current version: **v1.5.1**.
+A comprehensive worldbuilding Agent Skill for fiction and original IP: builds causally grounded worlds across geography, production, institutions, social classes, and everyday life, then compiles rigorous internal canon into an engaging, book-styled reader compendium (DOCX). Current version: **v1.8.0**.
 
 By default, the skill reasons and writes in **Simplified Chinese (`简体中文`)**. You can explicitly ask to start or write in **English**, **Traditional Chinese**, or any other language—the skill adapts its prose register, cultural framing, and table-of-contents headings (`--toc-title Contents`) accordingly.
+
+## What's New in v1.8.0
+- Added `HIST-NNN` historical debt objects, `LOOP-NNN -> WLOOP-NNN` cross-layer mapping, and 7-skill routing with `webnovel-market-radar` handoff.
+- Upgraded `validate_world.py` and `lock_world.py` with multi-scope `--scope` validation/snapshotting and cross-platform UTF-8 stdio safety.
+- Kept standalone usage lightweight with zero forced subagent/Swarm orchestration constraints.
 
 ## Core Capabilities
 

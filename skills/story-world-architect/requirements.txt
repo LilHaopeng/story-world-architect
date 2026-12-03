@@ -1,6 +1,6 @@
 # Python 3.10+. Check dependency licenses before redistribution or deployment.
 # Core DOCX and XML dependencies:
-python-docx>=1.2.0,<2
+python-docx>=1.1.0,<2
 lxml>=6.1.1,<7
 
 # PDF outline, real-coordinate layout verification, and page rendering:
@@ -9,5 +9,6 @@ pdfplumber>=0.11.0
 pypdfium2>=4.0.0
 Pillow>=10.0.0
 
-# Optional alternative PDF backend (AGPL or commercial license; scripts auto-detect if installed):
-# PyMuPDF>=1.28.0,<2
+# Optional alternative PDF backends (scripts auto-detect if installed):
+# PyMuPDF>=1.28.0,<2          # AGPL or commercial license
+# pdf2image>=1.17.0            # Requires Poppler installed and available on PATH

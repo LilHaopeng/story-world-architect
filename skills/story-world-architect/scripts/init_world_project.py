@@ -4,6 +4,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
 from pathlib import Path
 
 
@@ -96,36 +102,36 @@ def templates(title: str, mode: str, audience: str = "reader", lang: str = "简�
 - 状态：draft
 - 正典级别：open
 
-> 本文件记录本作的创作选择与未定项；具体取值来自本次用户说明及权威来源。
+> 核心锚点初始化为 `[待确认]`，锁版前须确认；其余按需子项默认为 `open`（暂不适用可改写为 `不适用`），`validate_world.py --strict` 放行 `open` 与 `不适用`。
 
 ## ANCHOR-REGIME
 
 - 现实与文化参照：[待确认]
-- 政体与治理结构：[待确认]
-- 命名口径：[待确认]（参考 references/naming-and-titling.md 锁定人物命名题材分支 A–F 与地域/阶层习惯）
-- 发表偏好：[待确认]
+- 政体与治理结构：open
+- 命名口径：[待确认]（参考 references/naming-and-titling.md 锁定人物命名分支 A–F）
+- 发表偏好：open
 
 ## ANCHOR-TIME
 
 - T0与纪年：[待确认]（可用历法日期或相对时间）
-- 历史分叉：[待确认]
-- 人物出生与技术时间线：[待确认]
+- 历史分叉：open
+- 人物出生与技术时间线：open
 
 ## ANCHOR-GRIT
 
 - 基调：[待确认]
-- 救济资格：[待确认]
-- 救济额度：[待确认]
-- 救济申请与执行：[待确认]
-- 代价与受益者：[待确认]
+- 救济资格：open
+- 救济额度：open
+- 救济申请与执行：open
+- 代价与受益者：open
 
 ## ANCHOR-CURRENCY
 
 - 法定货币与相对指数：[待确认]（区分世界内货币单位与作者比较尺度）
-- 锚定地区：[待确认]
-- 锚定日期：[待确认]
-- 换算公式：[待确认]
-- 未知项与未定项：[待确认]（保持 open，确认后再写入对应正典）
+- 锚定地区：open
+- 锚定日期：open
+- 换算公式：open
+- 未知项与未定项：open
 """,
         prefix + "00_世界核心.md": """# 世界核心
 
@@ -297,6 +303,11 @@ def templates(title: str, mode: str, audience: str = "reader", lang: str = "简�
 |---|---|---|---|---|---|---|
 | SEED-001 | CON-001 | [待确认] | [待确认] | [待确认] | [待确认] | [待确认] |
 
+## 历史债务与规则漏洞（按需）
+
+| 对象 ID（HIST/LOOP） | 大纲引用 ID | 核心压力或规避条件 | 触发代价与限制 |
+|---|---|---|---|
+
 ## 势力与个人机会
 
 | Faction ID | 可进入的身份/关系/债务 | 可提供资源 | 会施加的约束 | 信息盲区 |
@@ -375,8 +386,17 @@ def main() -> int:
         help="Worldbuilding artifact depth",
     )
     parser.add_argument("--dry-run", action="store_true", help="Show actions without writing")
-    parser.add_argument("--audience", choices=("reader", "author", "handoff"), default="reader", help="Intended deliverable; does not change canon validation")
-    parser.add_argument("--lang", default="简体中文", help="Default authoring language recorded in index (default: 简体中文)")
+    parser.add_argument(
+        "--audience",
+        choices=("reader", "author", "handoff"),
+        default="reader",
+        help="Intended deliverable; does not change canon validation",
+    )
+    parser.add_argument(
+        "--lang",
+        default="简体中文",
+        help="Default authoring language recorded in index (default: 简体中文)",
+    )
     args = parser.parse_args()
 
     try:
@@ -384,7 +404,12 @@ def main() -> int:
     except ValueError as exc:
         parser.error(str(exc))
 
-    files = templates(args.title.strip() or "未命名小说", args.mode, args.audience, args.lang.strip() or "简体中文")
+    files = templates(
+        args.title.strip() or "未命名小说",
+        args.mode,
+        args.audience,
+        args.lang.strip() or "简体中文",
+    )
     world = root / "设定" / "世界观"
     directories = {world, world / "版本"}
     if args.mode == "deep":
